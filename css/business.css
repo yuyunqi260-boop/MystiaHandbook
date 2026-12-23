@@ -1,0 +1,257 @@
+main {
+    display: grid;
+    grid-template-columns: 33% 1fr;/*网格布局*/
+    gap: 10px;
+}
+
+aside, article {
+    background: repeating-linear-gradient(/*重复线性渐变*/
+        175deg,
+        #512c20,
+        #603527 45px,
+        #4e2a1f 47px
+    );
+    border: 6px ridge #a77048;
+    padding: 16px;
+    min-width: 0;
+}/*ai制作木纹，效果更好一点*/
+
+nav button{
+    flex: 1;
+
+}
+
+#choices {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin: 18px 0;
+
+    max-height: 360px;
+    overflow-y: auto;/*内容超出时提供滚动条*/
+    padding: 4px 8px 4px 4px;
+}/*限制餐台高度*/
+
+#choices button{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 15px;
+    padding: 5px 2px;
+    min-height: 76px;
+    min-width: 0;
+}
+
+#choices img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+section{
+    padding:12px;
+    background:#efd3a9;
+    color: #492215;
+    border: 5px solid #8e573c;
+}
+
+#info{
+    white-space: pre-line;/*换行显示正常*/
+    overflow-wrap: anywhere;/*长文字任意位置换行,保持容器大小*/
+}
+#pic {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}/*临时尺寸*/
+
+.detail-top{
+    display: flex;
+    align-items: center;
+    gap:20px;
+}
+
+#level{
+    font-size: 36px;
+    font-weight: bold;
+    color: #8b4728;
+    letter-spacing: 2px;
+    text-shadow: 1px 2px #fff0c6;
+}
+
+.tag {
+    display: inline-block;
+    padding: 3px 9px;
+    margin: 4px 5px 4px 0;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    border: 2px solid #956339;
+    border-radius: 3px;
+
+    box-shadow: inset 0 -2px #c89759;
+}
+
+.positive {
+    background: #f8dfaa;
+    color: #69401e;
+}
+
+.negative {
+    background: #efb4a2;
+    color: #922e25;
+    border-color: #a54a38;
+    box-shadow: inset 0 -2px #c47a63;
+}/*ai代写样式*/
+
+
+.row button {
+    display: flex;
+    flex-direction: column;/*上下排列文字*/
+    align-items: center;
+    justify-content: center;
+    padding: 3px;
+    min-width: 0;
+}
+#dishes {
+    margin-top: 12px;
+}
+
+#dishes button {
+    height: clamp(270px, 36vh, 400px);
+
+    width: 100%;
+
+    background:
+        repeating-linear-gradient(/*多层背景，用于模仿木制效果*/
+            89deg,
+            #7138170a 0 2px,
+            transparent 3px 9px
+        ),
+        linear-gradient(
+            90deg,
+            #c69358,
+            #ffe5ae 16%,
+            #edc282 90%,
+            #b17b45
+        );
+
+    color: #421d10;
+
+    box-shadow:
+        inset 0 0 0 2px #ae743c,
+        0 4px 3px #1e0d09;
+
+    padding: 7px 1px;
+
+    justify-content: flex-start;
+}
+
+#dishes span {
+    writing-mode: vertical-rl;/*文字配列方向是竖着的*/
+
+    font: bold clamp(17px, 1.65vw, 26px) KaiTi, serif;
+
+    letter-spacing: 3px;
+}
+#dishes button::before {/*伪元素制作木牌钉子*/
+    content: "";
+
+    width: 8px;
+    height: 8px;
+
+    background: #361b13;
+
+    border-radius: 50%;
+
+    box-shadow: 0 2px #fff1c1;
+
+    margin: 3px 0 9px;
+}
+.row img {
+    width: min(90%, 68px);
+    height: 54px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+
+#drinks span {
+    font-size: clamp(11px, 1vw, 15px);
+    line-height: 1.1;
+    min-height: 34px;
+
+    display: grid;
+    place-items: center;
+}
+
+#tools button {
+    background-color: #ad7449;
+}
+
+#dishes .empty,
+.row .empty,
+#tools .empty {
+    background: #2c1712;
+    color: #c39971;
+    justify-content: center;
+}
+
+#dishes .empty::before {
+    display: none;
+}
+
+#summary, #message {
+    color: #ffdda4;
+    font-size: 15px;
+}
+
+#dishes b {/*木牌中的厨具检测区域，就在中间*/
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    margin-top: auto;
+    color: #237441;
+    font-size: 17px;
+}
+#dishes b img {/*厨具的图标*/
+    width: 27px;
+    height: 27px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+#dishes button.missing {/* 缺少厨具的木牌 */
+    border-color: #b63727;
+    background: #eaa48a;
+}
+#dishes button.missing b {/* 缺少厨具的提示文字 */
+    color: #a51e16;
+}
+/* 滚动条整体 */
+#choices::-webkit-scrollbar {
+    width: 12px;
+}
+
+/* 滚动条轨道 */
+#choices::-webkit-scrollbar-track {
+    background: #382018;
+    border: 2px solid #79472f;
+    border-radius: 5px;
+}
+
+/* 可以拖动的滑块 */
+#choices::-webkit-scrollbar-thumb {
+    background: #edc98f;
+    border: 2px solid #653b24;
+    border-radius: 5px;
+}
+
+/* 鼠标悬停 */
+#choices::-webkit-scrollbar-thumb:hover {
+    background: #ffb2a6;
+}

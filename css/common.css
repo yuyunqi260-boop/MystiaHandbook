@@ -1,0 +1,217 @@
+*{
+  box-sizing: border-box;
+}
+
+body{
+  margin: 0 auto;/*左右两边是自动的*/
+  width: min(1260px, 96%);/*响应式网页，防止出现横向拉条*/
+  background: radial-gradient(ellipse at top
+    ,#613846
+    ,#21151c 80%);
+  min-height: 100vh;
+  color: #ffe5bb;
+  font: 17px/1.5 Georgia, "SimSun",serif;
+} 
+
+header ,.bar, nav{
+  display: flex;/*用flex布局*/
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+h1{
+  font-size: 28px;
+  letter-spacing: 3px;
+  color: white;
+}
+h2,h3{
+  margin: 10px 0;
+}
+
+
+button {
+    font: inherit;/*继承父元素的属性值*/
+    font-weight: bold;
+    background: #edc98f;
+    border: 2px solid #422013;
+    color: #602919;
+    padding: 7px 10px;
+    cursor: pointer;/*鼠标样式*/
+    box-shadow: inset 0 -3px #b58152;/*box-shadow: 水平偏移 垂直偏移 模糊半径 扩散半径 颜色*/
+}
+
+button:hover,
+button:focus-visible,
+button.active {
+    outline: 2px solid ivory;
+    background: #ffb2a6;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+}
+#toggle, #related button {
+    width: auto;
+    background: #f7ddaa;
+    color: #552b19;
+    font-size: 15px;
+    margin: 3px 4px 8px 0;
+}
+
+#related {
+    clear: both;/*让元素避开左右两侧的浮动元素。*/
+}
+
+#info img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    vertical-align: middle;
+}
+
+#info .tool-inco{
+
+  width: 36px;
+  height: 36px;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6px;
+}
+
+.row button {
+    padding: 4px;
+    overflow-wrap: anywhere;
+    min-height: 64px;
+    font-size: 15px;
+}
+
+.row img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.row .empty {
+    background: #65402d;
+    color: #d4aa78;
+    border: 2px dashed #a77048;
+}/*木牌的装饰部分,ai完成*/
+
+/* 顾客分析区域 */
+#coverage {
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 15px 0;
+}
+
+/* 单个顾客 */
+#guests details {
+    background: #efd3a6;
+    color: #532b1d;
+    border: 3px solid #8b5739;
+    padding: 10px;
+    margin: 8px 0;
+    line-height: 1.8;
+}
+
+/* 顾客名称 */
+#guests summary {
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* 鼠标悬停 */
+#guests summary:hover {
+    color: #b63727;
+}
+header a {
+    color: #ffe5bb;
+    text-decoration: none;
+    margin-left: 12px;
+}
+
+header a:hover {
+    color: #ffb2a6;
+    text-decoration: underline;
+}
+
+
+
+
+/*mascot*/
+/* 悬浮挂件 */
+#mascot {
+
+    position: fixed;
+
+    right: 25px;
+    bottom: 25px;
+
+    width: 120px;
+    height: 120px;
+
+    z-index: 9999;
+
+    display: grid;
+    place-items: center;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+
+    padding: 0;
+
+    font-size: 85px;
+    color: #a6eaff;
+
+    cursor: pointer;
+
+    user-select: none;
+
+    filter: drop-shadow(3px 5px 3px #00000055);
+
+}
+
+#mascot,
+#mascot:hover {
+
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    padding: 0;
+
+}
+
+#mascot:focus-visible {
+    outline: 2px solid skyblue;
+}
+
+#mascot img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    image-rendering: auto;
+
+    pointer-events: none;
+
+}
+#mascot img {
+    transform-origin: center bottom;
+    pointer-events: none;
+}
+

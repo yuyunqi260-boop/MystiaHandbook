@@ -1,0 +1,478 @@
+main {
+    display: grid;
+
+    grid-template-columns: 25fr 47fr 28fr;/*ai提供布局比例*/
+
+    gap: 16px;
+
+    align-items: start;
+}
+
+aside, section {/*木纹背景*/
+
+    background: linear-gradient(
+        105deg,
+        #ecd09e,
+        #ffedc9 50%,
+        #e4bf87
+    );
+
+    border: 6px ridge #985f3c;
+
+    color: #4b291e;
+
+    padding: 18px;
+
+    box-shadow: 0 5px 0 #201112;
+
+    min-width: 0;
+}
+
+h2, h3 {
+    margin: 7px 0;
+    color: #702f25;
+}
+
+aside h3 {
+    font-size: 17px;
+    border-bottom: 1px dashed #956744;
+    margin-top: 17px;
+}
+/* 人物立绘 */
+.portrait {
+
+    position: relative;
+
+    padding: 8px 0 0;
+
+    margin-bottom: 10px;
+
+    background:
+        radial-gradient(
+            circle at 50% 46%,
+            #fff2c9 0 36%,
+            #d7a657 36% 37%,
+            transparent 37.5%
+        ),
+        linear-gradient(
+            135deg,
+            #ffffff21,
+            transparent
+        ),
+        var(--ink);
+
+    border: 4px double #f7cf81;
+
+    outline: 2px solid #79452e;
+
+}/*ai润色人物背景*/
+
+/* 人物名称牌 */
+.seal {
+    width: 85%;
+    margin: 0 auto 12px;
+    padding: 14px;
+
+    text-align: center;
+    letter-spacing: 5px;
+
+    font: bold 30px KaiTi, serif;
+
+    color: #fff2c9;
+
+    border: 4px double #eac382;
+}
+
+/* 预算 */
+#profile p {
+    text-align: center;
+    font-weight: bold;
+}
+
+/* 标签共同样式，默认绿色 */
+.tag {
+    display: inline-block;
+    margin: 2px;
+    padding: 2px 6px;
+
+    background: #d1deb1;
+    border: 1px solid #698153;
+    color: #304b2a;
+
+    font-size: 15px;
+}
+
+/* 厌恶标签 */
+.bad {
+    background: #ffc6b2;
+    color: #722723;
+    border-color: #a45346;
+}
+
+/* 酒水偏好标签 */
+.blue {
+    background: #c5dfdf;
+    color: #254756;
+    border-color: #54778b;
+}
+
+
+.portrait img {
+
+    display: block;
+
+    margin: auto;
+
+    width: 100%;
+
+    height: clamp(165px, 25vh, 245px);/*clamp(最小值，理想值，最大值)*/
+
+    object-fit: contain;
+
+    object-position: center bottom;
+
+    filter: drop-shadow(3px 4px 0 #29132255);/*透明图片实际可见的轮廓*/
+
+}
+.portrait .seal {
+
+    margin: 4px auto 0;
+
+    padding: 3px;
+
+    border: 0;
+
+    border-top: 1px solid #ffdc93;
+
+    font-size: 24px;
+
+}
+.spell {/*符卡位置*/
+    position: relative;/*相对定位*/
+    margin-top: 20px;
+}
+.tip {
+
+    display: none;
+
+    position: absolute;
+
+    bottom: 100%;
+
+    left: 0;
+
+    background: #3c201b;
+
+    color: #fff2ce;
+
+    border: 3px double #ffdb83;
+
+    padding: 12px;
+
+    width: min(330px, 78vw);
+
+    z-index: 3;
+
+    font-size: 15px;
+
+}
+.spell button {
+
+    background: #783344;
+
+    color: #ffe39c;
+
+    font-size: 20px;
+
+    border: 4px double #ffda80;
+
+    transform: rotate(-7deg);
+
+}
+
+.tip p {
+    margin: 3px 0 8px;
+}
+
+.tip b {
+    color: #ffc182;
+}/*符卡装饰*/
+.spell:hover .tip {
+
+    display: block;
+
+}
+.spell.pinned .tip,
+.spell button:focus-visible ~ .tip {
+
+    display: block;
+
+}/*点击button固定*/
+
+/* 方案标题与料理信息 */
+.line, .dish {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+/* 方案标题 */
+.line {
+    justify-content: space-between;
+    border-bottom: 2px solid #a46241;
+    padding-bottom: 7px;
+    color: #783733;
+}
+
+/* 料理信息区域 */
+.dish {
+    margin: 12px 0;
+}
+
+/* 料理图片 */
+.dish img {
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+/* 厨具信息 */
+.dish p {
+    margin: 5px 0;
+}
+
+/* 两个推荐方案之间的距离 */
+section + section {
+    margin-top: 16px;
+}
+
+/* 食材格子容器 */
+.slots {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+}
+
+/* 基础食材 */
+.slot {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+
+    min-width: 0;
+    min-height: 84px;
+
+    padding: 4px 2px;
+
+    background: #48281f;
+
+    border: 3px ridge #9f6942;
+
+    color: #ffdfae;
+
+    font-size: 14px;
+    text-align: center;
+}
+
+/* 食材图片 */
+.slot img {
+    width: 44px;
+    height: 44px;
+    max-width: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+/* 追加食材 */
+.slot.extra {
+    border: 3px ridge #ffca43;
+
+    background: #6b381a;
+
+    color: #ffe395;
+}
+
+/* 空白格子 */
+.slot.empty {
+    background: #48281f;
+    border: 3px ridge #9f6942;
+    color: #bc916d;
+}
+
+/* 食材名称 */
+.slot small {
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.analysis {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px dashed #956744;
+}
+
+.analysis h3 {
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+/* 全局图片规范 */
+img {
+    display: block;
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    flex-shrink: 0;
+}
+
+/* 人物立绘 */
+.portrait img {
+    width: 100%;
+    height: clamp(165px, 25vh, 245px);
+    object-fit: contain;
+    object-position: center bottom;
+    image-rendering: auto;
+}
+
+/* 料理图片 */
+.dish img {
+    width: 76px;
+    height: 76px;
+}
+
+/* 食材图片 */
+.slot img {
+    width: 44px;
+    height: 44px;
+}
+
+/* 酒水图片 */
+.drink img {
+    width: 44px;
+    height: 44px;
+}
+
+/* 两个卡片之间保持距离 */
+#plans section + section {
+    margin-top: 16px;
+}
+
+/* 统一卡片内边距 */
+.plan-card {
+    padding: 18px;
+}
+
+/* 方案标题 */
+.line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-bottom: 7px;
+    border-bottom: 2px solid #a46241;
+
+    color: #783733;
+}
+
+.line strong {
+    font-size: 19px;
+}
+
+.line small {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* 主料理 */
+.dish {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin: 10px 0;
+}
+
+.dish h2 {
+    font-size: 23px;
+    margin: 0;
+}
+
+/* 料理价格靠右 */
+.dish b {
+    margin-left: auto;
+    color: #8d3427;
+    font-size: 20px;
+    white-space: nowrap;
+}
+
+/* 匹配结果 */
+.result {
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* 喜好不足提示 */
+.warning {
+    color: #a52b21;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+#drinks {
+    max-height: 60vh;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.drink {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    min-height: 48px;
+
+    padding: 2px 0;
+
+    font-size: 15px;
+
+    border-bottom: 1px solid #99653044;
+}
+
+.drink span {
+    flex: 1;
+    min-width: 0;
+    font-size: 15px;
+}
+
+.drink b {
+    margin-left: auto;
+    color: #8d3427;
+    white-space: nowrap;
+    font-size: 16px;
+}
+@media (max-width: 950px) {/*媒体查询*/
+
+    main {
+        grid-template-columns: 1fr;
+    }
+
+    aside, section {
+        padding: 10px;
+    }
+
+    .slot {
+        font-size: 12px;
+    }
+
+    h1 {
+        font-size: 21px;
+    }
+
+    .dish h2 {
+        font-size: 20px;
+    }
+
+}

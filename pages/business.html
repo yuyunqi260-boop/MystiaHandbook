@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>营业准备 · MystiaHandbook</title>
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/business.css">
+  
+</head>
+<body>
+
+  <header>
+    <h1>MystiaHandbook ★ 经营手帖</h1>
+    <span>
+
+      妖怪兽道 / 食堂
+
+      <a href = "customer.html">稀客手册</a>
+
+    </span>
+  </header>
+
+  <main><!--本页重要内容-->
+    <aside>
+      <h2>备餐台</h2>
+
+      <nav>
+        <button onclick="changeType(0)">料理</button><!--事件绑定-->
+        <button onclick="changeType(1)">酒水</button>
+        <button onclick="changeType(2)">厨具</button>
+      </nav>
+
+      <div id = "choices">
+      </div>
+
+      <section>
+
+        <div class = "detail-top"><!--追加的等级和tag显示-->
+
+        <img id = "pic" alt =""><!--不同料理效果不同,修改这部分即可-->
+        <span id = "level"></span>
+
+        </div>
+
+        <h3 id = "name"> </h3>
+
+        <p id = "info"> </p>
+
+        <button id = "toggle" onclick="toggleTags()"><!--设置切换开关-->
+          显示标签
+        </button>
+
+        <div id ="related"></div>
+
+        <button onclick="addItem()">加入配置</button>
+
+      </section>
+
+        <p id = "message" role = "status"></p>
+
+    </aside>
+
+      <article>
+
+    <div class="bar">
+        <h2>今日菜单</h2>
+    </div>
+
+    <div class="row" id="dishes"></div>
+
+    <h3>酒水</h3>
+
+    <div class="row" id="drinks"></div>
+
+    <h3>厨具</h3>
+
+    <div class="row" id="tools"></div>
+
+    <p id="summary"></p>
+
+    <details open>
+
+    <summary id="coverage">普通顾客喜好分析</summary>
+
+    <p>只统计厨具齐备的料理，料理和酒水各满足一项偏好即算覆盖。</p>
+
+    <div id="guests"></div>
+
+    </details>
+
+      </article>
+  </main>
+
+  <footer>
+    点击已选图标可移除,点击空位可以切换分类.
+  </footer>
+
+  <script src="../data/menus.js"></script><!--下面的两个js文件需要先读取这个文件-->
+  <script src = "../data/maps.js"></script>
+  <script src="../js/guide.js"></script>
+  <script src="../js/business.js"></script>
+  <script src="../js/mascot.js"></script>
+
+</body>
+
+</html>
